@@ -25,6 +25,24 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 
+    <!-- Festive opening hours (Christmas 2026 / New Year 2027) - remove after 4 January -->
+    <style>
+        .festive-hours { max-width: 560px; margin: 38px auto 6px; padding: 28px 28px 30px; background: rgba(255,255,255,.07); border: 1px solid rgba(212,175,55,.55); border-radius: 16px; text-align: center; }
+        .festive-hours h3 { font-style: italic; font-size: 1.6rem; color: var(--festive-soft); margin-bottom: 18px; }
+        .hours-list { list-style: none; margin: 0 0 18px; padding: 0; text-align: left; }
+        .hours-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,.15); font-size: 1rem; }
+        .hours-list li:last-child { border-bottom: 0; }
+        .hours-list .when { font-weight: 600; }
+        .hours-list .status { text-align: right; font-weight: 300; }
+        .hours-list .status.closed { color: #F2B8BC; }
+        .hours-list .status.appt { color: var(--festive-soft); font-weight: 600; }
+        .hours-list .status.open { color: #BFE3C6; font-weight: 600; }
+        .festive-hours .hours-note { font-size: .92rem; font-weight: 300; opacity: .9; }
+        .festive-hours .btn-festive { margin-top: 20px; }
+        .hours-flag { margin-top: 14px; padding: 12px 16px; border-left: 4px solid var(--festive); background: #fff; border-radius: 8px; font-size: 1rem; }
+        .hours-flag a { color: var(--festive-deep); font-weight: 600; }
+    </style>
+
     <script type="application/ld+json">
     [
       {
@@ -75,6 +93,20 @@
             "dayOfWeek": "Saturday",
             "opens": "09:00",
             "closes": "16:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-24",
+            "validThrough": "2026-12-28",
+            "opens": "00:00",
+            "closes": "00:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2027-01-01",
+            "validThrough": "2027-01-03",
+            "opens": "00:00",
+            "closes": "00:00"
           }
         ],
         "priceRange": "£"
@@ -83,6 +115,14 @@
         "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What are your Christmas and New Year opening hours?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We are closed from 24th to 28th December. On 29th, 30th and 31st December we are open by appointment only - call 07830 591152 to arrange a time. We are closed again from 1st to 3rd January and back to normal opening hours from 4th January."
+            }
+          },
           {
             "@type": "Question",
             "name": "Can you alter party and festive outfits?",
@@ -115,8 +155,8 @@
 <body>
 
     <div class="top-banner">
-        <p><span class="bauble" aria-hidden="true">🎄</span> <strong>Happy Holidays from Golden Needle!</strong> Got a party outfit that needs a perfect fit? Bring it in.</p>
-        <a href="newsletter.html" class="banner-btn">Winter newsletter</a>
+        <p><span class="bauble" aria-hidden="true">🎄</span> <strong>Christmas &amp; New Year opening hours.</strong> Closed 24–28 Dec, by appointment 29–31 Dec, closed 1–3 Jan. Back to normal from 4 January.</p>
+        <a href="#festive-hours" class="banner-btn">See festive hours</a>
     </div>
 
     <header>
@@ -178,13 +218,25 @@
             <span class="promo-flake l" aria-hidden="true">✨</span>
             <div class="promo-inner reveal">
                 <h2 id="festive-title">Happy Holidays</h2>
-                <p class="sub">Party season is here. Whatever your festive outfit needs, our team will make sure it <strong>fits perfectly</strong>.</p>
+                <p class="sub">Wishing all our customers a very <strong>Merry Christmas and a Happy New Year</strong>. Thank you for your support, trust and for choosing Golden Needle.</p>
                 <ol class="steps">
                     <li><span class="n">✦</span> Hems & lengths</li>
                     <li><span class="n">✦</span> Suits & trousers</li>
                     <li><span class="n">✦</span> Zips, seams & repairs</li>
                 </ol>
-                <p class="fine">Planning a visit over the holidays? Message us to check opening hours first.</p>
+
+                <div class="festive-hours" id="festive-hours">
+                    <h3>Festive Opening Hours</h3>
+                    <ul class="hours-list">
+                        <li><span class="when">24 – 28 December</span> <span class="status closed">Closed</span></li>
+                        <li><span class="when">29 – 31 December</span> <span class="status appt">By appointment only</span></li>
+                        <li><span class="when">1 – 3 January</span> <span class="status closed">Closed</span></li>
+                        <li><span class="when">From 4 January</span> <span class="status open">Back to normal!</span></li>
+                    </ul>
+                    <p class="hours-note">We'll be available by phone on 29, 30 and 31 December, so please get in touch if you need anything. Appointments can be arranged individually.</p>
+                    <a href="tel:07830591152" class="btn-festive">Call 07830 591152</a>
+                </div>
+
                 <a href="newsletter.html" class="btn-festive">Read the winter newsletter</a>
             </div>
         </section>
@@ -292,6 +344,10 @@
             <p class="reveal" style="opacity: .8;">Everything you need to know about our tailor shop</p>
             <div class="faq-grid">
                 <div class="faq-item hot reveal">
+                    <h3>What are your Christmas and New Year opening hours?</h3>
+                    <p>We're closed 24th–28th December. On 29th, 30th and 31st December we're open by appointment only, so call <a href="tel:07830591152">07830 591152</a> to arrange a time. We're closed again 1st–3rd January and back to normal opening hours from 4th January.</p>
+                </div>
+                <div class="faq-item hot reveal">
                     <h3>Can you alter party and festive outfits?</h3>
                     <p>Yes, we alter evening wear, party dresses, suits and everyday clothes. Message us or pop in to the studio and we'll agree the fit and price together.</p>
                 </div>
@@ -359,6 +415,7 @@
                         <strong>Opening Hours</strong>
                         Mon-Fri: 10:00 - 18:00<br>
                         Sat: 09:00 - 16:00
+                        <p class="hours-flag">🎄 <strong>Festive hours:</strong> closed 24–28 Dec, by appointment 29–31 Dec, closed 1–3 Jan, back to normal from 4 Jan. <a href="#festive-hours">See details</a></p>
                     </div>
 
                     <div class="contact-info-block" style="margin-top: 10px;">
